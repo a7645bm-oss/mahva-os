@@ -1,13 +1,13 @@
-# Nova Linux 0.6.0
+# MAHVA OS 0.6.0
 
-**Nova Linux** is a Persian-first, bilingual Debian 13 Live desktop with a small local AI assistant. It is designed to be tried from a USB stick without installing to the internal drive.
+**MAHVA OS** is a Persian-first, bilingual Debian 13 Live desktop with a small local AI assistant. It is designed to be tried from a USB stick without installing to the internal drive.
 
 ## Try, install, or recover
 
 The boot menu is intentionally Live-first:
 
-- **Try Nova Linux (Persian)** — default option; boots a complete desktop without installing.
-- **Try Nova Linux (English)** — English system and desktop session.
+- **Try MAHVA OS (Persian)** — default option; boots a complete desktop without installing.
+- **Try MAHVA OS (English)** — English system and desktop session.
 - **Compatibility Mode** — fallback graphics path for machines with display-driver problems.
 - **Installer** — a separate, explicit Debian Installer option.
 
@@ -81,7 +81,7 @@ The build uses isolated containers for the generic x86-64 llama.cpp runtime and 
 
 ## Release status
 
-Nova Linux 0.6.0 is the current final preview for this development cycle. It is a Live + Debian Installer hybrid. BIOS, UEFI and virtual USB boot are checked during release validation; real hardware coverage is still limited to the devices available for testing.
+MAHVA OS 0.6.0 is the current final preview for this development cycle. It is a Live + Debian Installer hybrid. BIOS, UEFI and virtual USB boot are checked during release validation; real hardware coverage is still limited to the devices available for testing.
 
 ## Preparing a public GitHub release
 

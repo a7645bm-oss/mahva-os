@@ -7,11 +7,11 @@ lb config noauto \
   --archive-areas "main contrib non-free-firmware" \
   --apt-recommends false \
   --apt-indices false \
-  --image-name nova-linux-0.6.0-amd64 \
-  --iso-application "Nova Linux Preview 0.6.0" \
-  --iso-publisher "Nova Linux Project" \
+  --image-name mahva-os-0.6.0-amd64 \
+  --iso-application "MAHVA OS Preview 0.6.0" \
+  --iso-publisher "MAHVA OS Project" \
   --iso-volume "NOVA_LINUX_060" \
-  --bootappend-live "boot=live components username=nova user-default-groups=sudo,audio,cdrom,dip,floppy,plugdev,netdev,video hostname=nova-linux console=tty0 console=ttyS0,115200" \
+  --bootappend-live "boot=live components username=nova user-default-groups=sudo,audio,cdrom,dip,floppy,plugdev,netdev,video hostname=mahva-os console=tty0 console=ttyS0,115200" \
   --firmware-binary false \
   --firmware-chroot false \
   --debian-installer live \

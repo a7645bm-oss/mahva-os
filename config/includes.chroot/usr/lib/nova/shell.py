@@ -379,7 +379,7 @@ class NovaShell(Gtk.Application):
         GLib.timeout_add(150, lambda: self.main_window.present() or GLib.SOURCE_REMOVE)
 
     def build_main(self):
-        self.main_window = Gtk.ApplicationWindow(application=self, title=tr('Nova Linux • دستیار محلی'))
+        self.main_window = Gtk.ApplicationWindow(application=self, title=tr('MAHVA OS • دستیار محلی'))
         self.main_window.add_css_class("nova-main")
         if self.dark_mode: self.main_window.add_css_class("dark-mode")
         self.main_window.set_default_size(1080, 740)
@@ -992,7 +992,7 @@ class NovaShell(Gtk.Application):
 
     def make_about_settings(self):
         page = self.settings_section(tr('دربارهٔ Nova'), tr('اطلاعات نسخه و ابزارهای نگهداری سیستم.'))
-        info = Gtk.Label(label=tr('Nova Linux 0.6.0\nDebian 13 • XFCE • مدل محلی Qwen3.5 0.8B\nمحیط Live؛ نصب فقط با انتخاب صریح کاربر آغاز می‌شود.'))
+        info = Gtk.Label(label=tr('MAHVA OS 0.6.0\nDebian 13 • XFCE • مدل محلی Qwen3.5 0.8B\nمحیط Live؛ نصب فقط با انتخاب صریح کاربر آغاز می‌شود.'))
         info.set_xalign(0)
         info.set_wrap(True)
         info.add_css_class("chat-notice")

@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Persistent per-user setup preferences for Nova Linux."""
+"""Persistent per-user setup preferences for MAHVA OS."""
 import json
 import os
 import subprocess
