@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+DEBIAN_FRONTEND=noninteractive apt-get purge -y --auto-remove \
+  audacious parole ristretto galculator catfish gnome-calendar >/dev/null 2>&1 || true
+DEBIAN_FRONTEND=noninteractive apt-get autoremove -y --purge >/dev/null 2>&1 || true
+apt-get clean >/dev/null 2>&1 || true
+rm -rf /var/lib/apt/lists/*
+rm -f /var/cache/apt/archives/*.deb
+rm -rf /var/cache/apt/archives/partial/*
+find /usr -type d -name __pycache__ -prune -exec rm -rf {} +
+if [ -d /usr/share/locale ]; then
+  for path in /usr/share/locale/*; do
+    [ -e "$path" ] || continue
+    name=$(basename "$path")
+    case "$name" in
+      fa|fa_IR|en|en_GB|en_US|C|locale.alias) ;;
+      *) rm -rf "$path" ;;
+    esac
+  done
+fi

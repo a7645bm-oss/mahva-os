@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=نمایش تصاویر
+Name[en]=Image Viewer
+Exec=ristretto
+Icon=image-x-generic
+Terminal=false
+Categories=Utility;AudioVideo;System;
+StartupNotify=true

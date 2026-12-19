@@ -1,0 +1,30 @@
+/* Nova 0.5.0 — translucent glass taskbar */
+#XfcePanelWindow, XfcePanelWindow {
+  background-image: linear-gradient(90deg, rgba(197,235,255,.82), rgba(235,232,255,.80), rgba(255,230,242,.78));
+  background-color: rgba(222,239,255,.78);
+  border-top: 1px solid rgba(255,255,255,.92);
+}
+.xfce4-panel button {
+  background-image: none; background-color: transparent;
+  border: 1px solid transparent; border-radius: 13px;
+  box-shadow: none; padding: 5px 8px; margin: 3px 2px;
+  color: #35556a;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.xfce4-panel button:hover {
+  background-image: none; background-color: rgba(255,255,255,.56);
+  border-color: rgba(255,255,255,.7); box-shadow: 0 2px 8px rgba(65,118,170,.10);
+}
+.xfce4-panel .tasklist button:checked,
+.xfce4-panel .tasklist button:active {
+  background-image: none; background-color: rgba(255,255,255,.68);
+  border: 1px solid rgba(255,255,255,.85);
+  border-bottom: 3px solid #42a8e8; box-shadow: 0 3px 10px rgba(50,130,190,.12);
+}
+.xfce4-panel .tasklist button:checked:hover { background-color: rgba(255,255,255,.82); }
+menu, .menu {
+  background-color: rgba(248,252,255,.98); color: #304b5c;
+  border: 1px solid #dceaf5; border-radius: 14px; padding: 7px;
+}
+menu menuitem, .menu menuitem { padding: 8px 11px; border-radius: 9px; }
+menu menuitem:hover, .menu menuitem:hover { background-color: #e7f3ff; color: #274e68; }

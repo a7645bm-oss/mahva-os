@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Nova First Run Setup
+Name[fa]=راه‌اندازی اولیهٔ نوا
+Comment=Change language, keyboard, mouse, model and appearance preferences
+Exec=/usr/bin/python3 /usr/lib/nova/first-run.py --reconfigure
+Icon=preferences-desktop-locale
+Terminal=false
+Categories=Settings;
+StartupNotify=true

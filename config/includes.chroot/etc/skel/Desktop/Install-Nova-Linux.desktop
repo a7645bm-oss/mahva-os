@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Install Nova Linux
+Name[fa]=نصب Nova Linux
+Comment=Install Nova Linux to a disk you choose; this can modify the selected disk.
+Comment[fa]=نصب نوا روی دیسکی که خودت انتخاب می‌کنی؛ این کار دیسک انتخاب‌شده را تغییر می‌دهد.
+Exec=/usr/sbin/debian-installer-launcher
+Icon=debian-installer
+Terminal=false
+Categories=System;
+StartupNotify=true

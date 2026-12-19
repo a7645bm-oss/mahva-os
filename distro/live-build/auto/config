@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+lb config noauto \
+  --distribution trixie \
+  --architectures amd64 \
+  --binary-images iso-hybrid \
+  --archive-areas "main contrib non-free-firmware" \
+  --apt-recommends false \
+  --apt-indices false \
+  --image-name nova-linux-0.6.0-amd64 \
+  --iso-application "Nova Linux Preview 0.6.0" \
+  --iso-publisher "Nova Linux Project" \
+  --iso-volume "NOVA_LINUX_060" \
+  --bootappend-live "boot=live components username=nova user-default-groups=sudo,audio,cdrom,dip,floppy,plugdev,netdev,video hostname=nova-linux console=tty0 console=ttyS0,115200" \
+  --firmware-binary false \
+  --firmware-chroot false \
+  --debian-installer live \
+  --debian-installer-gui true \
+  --memtest none \
+  --checksums sha256 \
+  --compression xz

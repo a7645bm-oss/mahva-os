@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Assistant
+Name[fa]=دستیار نوا
+Comment=Local AI assistant launcher and animated notices
+Exec=/usr/bin/python3 /usr/lib/nova/shell.py
+Icon=nova-assistant
+Terminal=false
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

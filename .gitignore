@@ -1,0 +1,59 @@
+# Debian live-build output and extracted system images
+/distro/live-build/.build/
+/distro/live-build/chroot/
+/distro/live-build/chroot.tmp/
+/distro/live-build/binary/
+/distro/live-build/cache/
+/distro/live-build/*.iso
+/distro/live-build/*.contents
+/distro/live-build/*.files
+/distro/live-build/*.packages
+/distro/live-build/*.manifest
+/distro/live-build/*.sum
+/distro/live-build/*.log
+
+# Built artifacts, release images and model weights
+/build-artifacts/
+/releases/
+/config/includes.chroot/usr/share/nova/models/*.gguf
+/config/includes.chroot/usr/bin/llama-server
+
+# Captures, VM images, logs and generated test artifacts
+/tests/*.png
+/tests/*.jpg
+/tests/*.jpeg
+/tests/*.webp
+/tests/*.gif
+/tests/*.iso
+/tests/*.qcow2
+/tests/*.img
+/tests/*.log
+/tests/*.raw
+/tests/*.bin
+
+# Python and editor caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+
+# Credentials and private local configuration
+**/etc/nova/llm-api-key
+**/.env
+**/.env.*
+**/*credentials*
+**/*secret*
+
+# Duplicated live-build payloads (same exclusions at nested paths)
+**/usr/share/nova/models/*.gguf
+**/usr/bin/llama-server
+/distro/live-build/config/includes.chroot/usr/share/nova/models/
+/distro/live-build/config/includes.chroot/usr/bin/llama-server
+
+# Live-build mirrors and generated package manifests
+/distro/live-build/config/includes.chroot/
+/distro/live-build/binary.modified_timestamps
+/distro/live-build/chroot.installed_tmp_pkgs
+/distro/live-build/chroot.packages.install
+/distro/live-build/chroot.packages.live

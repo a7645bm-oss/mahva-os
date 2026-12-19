@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+if [ -f /etc/locale.gen ]; then
+  grep -qxF 'en_US.UTF-8 UTF-8' /etc/locale.gen || echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen
+  grep -qxF 'fa_IR.UTF-8 UTF-8' /etc/locale.gen || echo 'fa_IR.UTF-8 UTF-8' >> /etc/locale.gen
+  locale-gen
+fi
+update-locale LANG=fa_IR.UTF-8 LANGUAGE=fa_IR:en
+if [ -f /etc/skel/Desktop/Nova-Assistant.desktop ]; then
+  chmod +x /etc/skel/Desktop/Nova-Assistant.desktop
+fi

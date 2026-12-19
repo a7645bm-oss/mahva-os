@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35a7f2"/><stop offset=".46" stop-color="#93c5ff"/><stop offset=".78" stop-color="#b8c5f8"/><stop offset="1" stop-color="#f2cbe5"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#dfffff" stop-opacity=".85"/><stop offset="1" stop-color="#b5ecff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="outer" x1=".1" y1="0" x2=".95" y2="1"><stop stop-color="#f3fbff"/><stop offset=".28" stop-color="#d6e8ff"/><stop offset=".52" stop-color="#93d8f6"/><stop offset=".78" stop-color="#5599e3"/><stop offset="1" stop-color="#d6d5f7"/></linearGradient>
+ <linearGradient id="inner" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#b4dcff"/><stop offset=".38" stop-color="#d6c9fb"/><stop offset=".72" stop-color="#8ec8f4"/><stop offset="1" stop-color="#3d93df"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#80eaff"/><stop offset=".35" stop-color="#139ce8"/><stop offset=".72" stop-color="#176bd0"/><stop offset="1" stop-color="#9a9eea"/></linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <radialGradient id="ball"><stop stop-color="#d8ffff"/><stop offset=".45" stop-color="#7edaff"/><stop offset="1" stop-color="#1389db"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-40%" width="160%" height="190%"><feGaussianBlur stdDeviation="24"/></filter>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+ <filter id="smallshadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<ellipse cx="350" cy="210" rx="520" ry="400" fill="url(#glow)" opacity=".55"/>
+<ellipse cx="1420" cy="720" rx="520" ry="340" fill="#ffc9ea" opacity=".22" filter="url(#soft)"/>
+<ellipse cx="870" cy="690" rx="510" ry="130" fill="#104caa" opacity=".28" filter="url(#shadow)"/>
+<g transform="rotate(-10 850 420)">
+ <!-- lower floating blue cushion -->
+ <path d="M430 475 C470 365 650 315 850 335 C1080 355 1280 460 1240 570 C1200 680 1005 720 790 670 C590 625 390 585 430 475Z" fill="url(#blue)"/>
+ <path d="M445 477 C520 390 688 370 854 385 C1060 407 1200 490 1208 547 C1120 600 1010 614 864 580 C640 530 505 542 445 477Z" fill="url(#shine)" opacity=".45"/>
+ <!-- cyan lower ribbon -->
+ <path d="M560 525 C590 600 715 695 850 700 C990 705 1088 650 1120 593 C1030 670 904 666 804 628 C700 590 618 535 560 525Z" fill="#087bd4" opacity=".62"/>
+ <path d="M505 420 C565 270 800 205 1055 260 C1280 309 1400 440 1330 545 C1280 628 1140 650 1010 625 C1158 596 1230 520 1180 440 C1115 336 915 298 755 327 C630 350 555 412 505 490Z" fill="#54c9f5" opacity=".75"/>
+ <!-- broad orbital ring with a clear oval center -->
+ <path fill="url(#outer)" fill-rule="evenodd" d="M430 390 C465 210 700 105 980 125 C1260 143 1450 292 1415 455 C1380 625 1130 700 840 655 C585 615 395 535 430 390Z
+ M650 390 C675 290 830 230 1000 248 C1170 266 1288 360 1265 450 C1240 540 1095 585 930 565 C760 545 625 485 650 390Z"/>
+ <path d="M430 390 C465 210 700 105 980 125 C1260 143 1450 292 1415 455" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="8"/>
+ <!-- inner raised plate -->
+ <path d="M610 380 C640 240 815 170 1010 195 C1200 220 1320 335 1280 452 C1240 575 1060 620 875 580 C700 542 580 485 610 380Z" fill="url(#inner)"/>
+ <path d="M650 320 C740 215 925 184 1090 228 C1200 258 1270 329 1280 399 C1200 320 1070 280 930 290 C805 300 715 345 650 420Z" fill="url(#shine)" opacity=".72"/>
+ <path d="M610 380 C640 240 815 170 1010 195" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6"/>
+ <!-- lower visible shadow beneath the plate -->
+ <path d="M560 465 C640 580 830 635 1015 615 C1165 598 1250 542 1290 475 C1270 590 1120 660 945 665 C750 668 580 585 560 465Z" fill="#0a71cd" opacity=".22"/>
+</g>
+<circle cx="560" cy="250" r="15" fill="#2c8fe0" opacity=".28" filter="url(#smallshadow)"/>
+<circle cx="560" cy="244" r="12" fill="url(#ball)"/>
+<circle cx="1120" cy="520" r="19" fill="#0b61c6" opacity=".25" filter="url(#smallshadow)"/>
+<circle cx="1115" cy="514" r="11" fill="url(#ball)"/>
+<ellipse cx="760" cy="790" rx="520" ry="38" fill="#fff" opacity=".13" filter="url(#soft)"/>
+</svg>

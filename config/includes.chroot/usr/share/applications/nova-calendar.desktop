@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=تقویم
+Name[en]=Calendar
+Exec=gnome-calendar
+Icon=org.gnome.Calendar
+Terminal=false
+Categories=Utility;AudioVideo;System;
+StartupNotify=true

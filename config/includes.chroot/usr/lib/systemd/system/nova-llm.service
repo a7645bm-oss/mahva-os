@@ -1,0 +1,28 @@
+[Unit]
+Description=Nova local language model (Qwen3.5 0.8B)
+After=local-fs.target live-config.service
+Wants=live-config.service
+
+[Service]
+Type=simple
+User=nova
+Group=nova
+ExecCondition=/usr/lib/nova/model-enabled.py
+ExecStart=/usr/bin/llama-server --model /usr/share/nova/models/Qwen3.5-0.8B-Q4_0.gguf --alias nova-qwen3.5-0.8b --host 127.0.0.1 --port 8088 --api-key-file /etc/nova/llm-api-key --no-webui --ctx-size 1536 --threads 2 --threads-batch 1 --parallel 1 --n-predict 128
+Restart=on-failure
+RestartSec=4
+CPUQuota=80%
+MemoryMax=1280M
+TasksMax=64
+LimitNOFILE=8192
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+

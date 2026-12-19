@@ -1,0 +1,12 @@
+python3
+python3-gi
+gir1.2-gtk-4.0
+python3-psutil
+wmctrl
+x11-xserver-utils
+libgomp1
+libssl3t64
+libzstd1
+zlib1g
+xdotool
+pulseaudio-utils

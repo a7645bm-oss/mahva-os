@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=پخش فیلم
+Name[en]=Video Player
+Exec=parole
+Icon=video-x-generic
+Terminal=false
+Categories=Utility;AudioVideo;System;
+StartupNotify=true

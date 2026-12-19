@@ -1,0 +1,48 @@
+/* Nova 0.4.0 — compact Windows-inspired panel styling */
+#XfcePanelWindow,
+XfcePanelWindow {
+  background-color: rgba(248, 251, 255, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.95);
+}
+.xfce4-panel button {
+  background-image: none;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  box-shadow: none;
+  padding: 5px 8px;
+  margin: 3px 2px;
+  color: #35556a;
+}
+.xfce4-panel button:hover {
+  background-image: none;
+  background-color: #eaf4fb;
+  border-color: #dcebf5;
+  box-shadow: none;
+}
+.xfce4-panel .tasklist button:checked,
+.xfce4-panel .tasklist button:active {
+  background-image: none;
+  background-color: #e2effa;
+  border: 1px solid #d0e4f2;
+  border-bottom: 3px solid #70a9d0;
+  box-shadow: none;
+}
+.xfce4-panel .tasklist button:checked:hover {
+  background-color: #d9eafa;
+}
+menu, .menu {
+  background-color: #ffffff;
+  color: #304b5c;
+  border: 1px solid #e0e9ef;
+  border-radius: 13px;
+  padding: 6px;
+}
+menu menuitem, .menu menuitem {
+  padding: 8px 11px;
+  border-radius: 9px;
+}
+menu menuitem:hover, .menu menuitem:hover {
+  background-color: #eaf4fb;
+  color: #274e68;
+}

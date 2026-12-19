@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=پخش موسیقی
+Name[en]=Music Player
+Exec=audacious
+Icon=audio-x-generic
+Terminal=false
+Categories=Utility;AudioVideo;System;
+StartupNotify=true

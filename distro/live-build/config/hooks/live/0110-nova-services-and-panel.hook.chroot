@@ -1,0 +1,50 @@
+#!/bin/sh
+set -eu
+
+mkdir -p /etc/systemd/system/multi-user.target.wants /etc/systemd/system/graphical.target.wants
+rm -f /etc/systemd/system/multi-user.target.wants/nova-llm.service
+ln -sf /usr/lib/systemd/system/nova-agent.service /etc/systemd/system/multi-user.target.wants/nova-agent.service
+ln -sf /usr/lib/systemd/system/nova-llm.timer /etc/systemd/system/graphical.target.wants/nova-llm.timer
+
+chmod 0644 /etc/nova/llm-api-key
+chmod 0755 /usr/lib/nova/agent.py /usr/lib/nova/shell.py /usr/lib/nova/desktop-setup.sh
+chmod 0755 /etc/xdg/autostart/nova-shell.desktop /etc/xdg/autostart/nova-desktop-setup.desktop
+
+# user-setup must be explicit because APT recommendations are disabled.
+# live-config uses it to create the configured live user and its groups.
+if [ ! -f /usr/lib/systemd/system/nova-llm.timer ]; then
+  echo "ERROR: delayed Nova model timer is missing" >&2
+  exit 1
+fi
+if ! dpkg-query -W -f='${Status}' user-setup 2>/dev/null | grep -q 'install ok installed'; then
+  echo "ERROR: user-setup is required to create the Nova live account" >&2
+  exit 1
+fi
+
+# XFCE should use the GTK MATE Polkit agent, not the unrelated UKUI agent.
+# Keep PolicyKit authorization enabled; only replace the desktop agent.
+rm -f /etc/xdg/autostart/polkit-ukui-authentication-agent-1.desktop
+if ! dpkg-query -W -f='${Status}' mate-polkit 2>/dev/null | grep -q 'install ok installed'; then
+  echo "ERROR: mate-polkit is not installed" >&2
+  exit 1
+fi
+if [ ! -x /usr/libexec/polkit-mate-authentication-agent-1 ]; then
+  echo "ERROR: MATE PolicyKit authentication agent binary is missing" >&2
+  exit 1
+fi
+if [ ! -f /etc/xdg/autostart/polkit-mate-authentication-agent-1.desktop ]; then
+  echo "ERROR: MATE PolicyKit autostart entry is missing" >&2
+  exit 1
+fi
+
+mkdir -p /etc/xdg/xfce4/xfconf/xfce-perchannel-xml
+cp /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml \
+  /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml
+mkdir -p /etc/nova
+cp /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml /etc/nova/xfce4-panel.xml
+chmod 0644 /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml /etc/nova/xfce4-panel.xml
+
+# Start the Bluetooth service so the system tray applet can discover adapters.
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl enable bluetooth.service >/dev/null 2>&1 || true
+fi

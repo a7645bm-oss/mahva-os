@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Nova First Run Setup
+Name[fa]=راه‌اندازی اولیهٔ نوا
+Comment=Choose language, keyboard, mouse, AI and appearance settings
+Exec=/usr/bin/python3 /usr/lib/nova/first-run.py
+Terminal=false
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

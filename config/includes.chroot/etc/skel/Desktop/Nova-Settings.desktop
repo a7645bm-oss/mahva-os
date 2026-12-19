@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=تنظیمات سیستم
+Name[en]=System Settings
+Comment=Wi-Fi, Bluetooth, sound, display and personalization
+Exec=/usr/bin/python3 /usr/lib/nova/shell.py --settings
+Icon=preferences-system
+Terminal=false
+Categories=Settings;X-XFCE-SettingsDialog;
+StartupNotify=true

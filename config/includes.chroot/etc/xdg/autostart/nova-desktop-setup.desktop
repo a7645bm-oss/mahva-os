@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Desktop Setup
+Exec=/usr/lib/nova/desktop-setup.sh
+Terminal=false
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

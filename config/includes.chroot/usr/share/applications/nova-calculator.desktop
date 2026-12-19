@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=ماشین حساب
+Name[en]=Calculator
+Exec=galculator
+Icon=accessories-calculator
+Terminal=false
+Categories=Utility;AudioVideo;System;
+StartupNotify=true

@@ -1,0 +1,18 @@
+label nova-live-fa
+    menu label ^Try Nova Linux without installing (Persian)
+    menu default
+    kernel @LINUX@
+    initrd @INITRD@
+    append @APPEND_LIVE@ locales=fa_IR.UTF-8 keyboard-layouts=us,ir
+
+label nova-live-en
+    menu label Try Nova Linux without installing (English)
+    kernel @LINUX@
+    initrd @INITRD@
+    append @APPEND_LIVE@ locales=en_US.UTF-8 keyboard-layouts=us
+
+label nova-live-safe
+    menu label Try Nova Linux (Compatibility Mode)
+    kernel @LINUX@
+    initrd @INITRD@
+    append @APPEND_LIVE_FAILSAFE@ locales=fa_IR.UTF-8 keyboard-layouts=us,ir

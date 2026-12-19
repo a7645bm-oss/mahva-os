@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=جست‌وجوی فایل
+Name[en]=File Search
+Exec=catfish
+Icon=system-search
+Terminal=false
+Categories=Utility;AudioVideo;System;
+StartupNotify=true
