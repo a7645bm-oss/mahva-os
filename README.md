@@ -83,6 +83,10 @@ The build uses isolated containers for the generic x86-64 llama.cpp runtime and 
 
 MAHVA OS 0.6.0 is the current final preview for this development cycle. It is a Live + Debian Installer hybrid. BIOS, UEFI and virtual USB boot are checked during release validation; real hardware coverage is still limited to the devices available for testing.
 
+## Downloadable assets
+
+The published legacy ISO is MAHVA OS 0.5.1; it is not the 0.6.0 image. The Qwen3.5-0.8B Q4_0 model is published as a separate release asset.
+
 ## Preparing a public GitHub release
 
 The model weights are a large binary asset. Keep them out of ordinary Git history; publish them using Git LFS or as a separately versioned release asset. Before making the repository public, choose a project license and review the bundled third-party notices. The model and runtime have their own upstream license terms.
