@@ -85,7 +85,7 @@ MAHVA OS 0.7.0 is the current final version for this development cycle. The QEMU
 
 ## Downloadable assets
 
-The 0.7.0 ISO and Qwen3.5-0.8B Q4_0 model are prepared as separate downloadable assets. They have not yet been uploaded to the GitHub Release; the build report records the ISO checksum.
+The [MAHVA OS 0.7.0 GitHub Release](https://github.com/a7645bm-oss/mahva-os/releases/tag/v0.7.0) includes the ISO-hybrid image, the Qwen3.5-0.8B Q4_0 model, and SHA-256 checksum files for both assets. See the [build and validation report](docs/build/build-result-0.7.0.md) before trying the image.
 
 ## Preparing a public GitHub release
 

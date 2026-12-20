@@ -12,7 +12,7 @@ Base: Debian 13 (Trixie), amd64, XFCE.
 - Volume ID: `MAHVA_OS_070`
 - SHA-256: `e32a96052ece1322f0b2bae7435594b954abc998cb680c577f459a5c5c193a76`
 
-The Qwen3.5-0.8B Q4_0 model is included in the Live filesystem and is also prepared as a separate release asset. Model file SHA-256: `57d1997790d1744fba5b40a7317df71ea5e2acee28c47e78f0cce39c0703f8cf`.
+The Qwen3.5-0.8B Q4_0 model is included in the Live filesystem and is also available as a separate GitHub Release asset. Model file SHA-256: `57d1997790d1744fba5b40a7317df71ea5e2acee28c47e78f0cce39c0703f8cf`.
 
 ## Changes
 
