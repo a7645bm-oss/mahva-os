@@ -3,11 +3,14 @@ set -eu
 
 mkdir -p /etc/systemd/system/multi-user.target.wants /etc/systemd/system/graphical.target.wants
 rm -f /etc/systemd/system/multi-user.target.wants/nova-llm.service
+ln -sf /usr/lib/systemd/system/nova-api-key.service /etc/systemd/system/multi-user.target.wants/nova-api-key.service
 ln -sf /usr/lib/systemd/system/nova-agent.service /etc/systemd/system/multi-user.target.wants/nova-agent.service
 ln -sf /usr/lib/systemd/system/nova-llm.timer /etc/systemd/system/graphical.target.wants/nova-llm.timer
 
-chmod 0644 /etc/nova/llm-api-key
-chmod 0755 /usr/lib/nova/agent.py /usr/lib/nova/shell.py /usr/lib/nova/desktop-setup.sh
+# No shared development API key is shipped; the first-boot service creates one.
+rm -f /etc/nova/llm-api-key
+chmod 0755 /etc/nova
+chmod 0755 /usr/lib/nova/agent.py /usr/lib/nova/shell.py /usr/lib/nova/desktop-setup.sh /usr/lib/nova/prepare-api-key.py /usr/lib/nova/model-enabled.py
 chmod 0755 /etc/xdg/autostart/nova-shell.desktop /etc/xdg/autostart/nova-desktop-setup.desktop
 
 # user-setup must be explicit because APT recommendations are disabled.

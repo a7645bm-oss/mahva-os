@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Nova desktop shell: pastel chat UI, top launcher orb, animated top notice."""
+"""MAHVA desktop shell: pastel chat UI, top launcher orb, animated top notice."""
 import json
 import re
 import subprocess
@@ -135,7 +135,7 @@ def move_x11_window(title, x, y, width=-1, height=-1):
         pass
     return False
 
-class NovaShell(Gtk.Application):
+class MAHVAShell(Gtk.Application):
     def __init__(self, initial_page=None):
         self.initial_page = initial_page
         app_id = "org.nova.linux.Settings" if initial_page else "org.nova.linux.Shell"
@@ -187,7 +187,7 @@ class NovaShell(Gtk.Application):
         self.refresh_health()
 
     def make_launcher(self):
-        self.launcher = Gtk.ApplicationWindow(application=self, title="Nova Launcher")
+        self.launcher = Gtk.ApplicationWindow(application=self, title="MAHVA Launcher")
         self.launcher.add_css_class("launcher-window")
         if self.dark_mode: self.launcher.add_css_class("dark-mode")
         self.launcher.set_decorated(False)
@@ -196,7 +196,7 @@ class NovaShell(Gtk.Application):
         self.launcher.set_hide_on_close(True)
         button = Gtk.Button(label="✦")
         button.add_css_class("orb")
-        button.set_tooltip_text(tr('برای نمایش Nova، نشانگر را به لبهٔ بالای صفحه ببر'))
+        button.set_tooltip_text(tr('برای نمایش MAHVA، نشانگر را به لبهٔ بالای صفحه ببر'))
         button.connect("clicked", lambda *_: self.open_main())
         right_click = Gtk.GestureClick()
         right_click.set_button(3)
@@ -217,7 +217,7 @@ class NovaShell(Gtk.Application):
         popover.add_css_class("context-menu")
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
         actions = [
-            (tr('باز کردن دستیار Nova'), self.open_main),
+            (tr('باز کردن دستیار MAHVA'), self.open_main),
             (tr('تنظیمات دستگاه'), lambda: self.open_main_and_page("settings")),
             (tr('وضعیت سیستم'), lambda: self.open_main_and_page("system")),
         ]
@@ -240,13 +240,13 @@ class NovaShell(Gtk.Application):
         # transparent launcher, so it stays out of the taskbar and pager.
         try:
             subprocess.run(
-                ["wmctrl", "-r", "Nova Launcher", "-b", "add,skip_taskbar,skip_pager"],
+                ["wmctrl", "-r", "MAHVA Launcher", "-b", "add,skip_taskbar,skip_pager"],
                 capture_output=True, text=True, timeout=1, check=False
             )
         except Exception:
             pass
         width, _height = screen_geometry()
-        move_x11_window("Nova Launcher", max(4, (width - 44) // 2), 5, 44, 44)
+        move_x11_window("MAHVA Launcher", max(4, (width - 44) // 2), 5, 44, 44)
         return GLib.SOURCE_REMOVE
 
     def position_launcher(self):
@@ -269,7 +269,7 @@ class NovaShell(Gtk.Application):
         return GLib.SOURCE_CONTINUE
 
     def make_notice(self):
-        self.notice_window = Gtk.ApplicationWindow(application=self, title="Nova Notice")
+        self.notice_window = Gtk.ApplicationWindow(application=self, title="MAHVA Notice")
         self.notice_window.add_css_class("notice-window")
         if self.dark_mode: self.notice_window.add_css_class("dark-mode")
         self.notice_window.set_decorated(False)
@@ -315,7 +315,7 @@ class NovaShell(Gtk.Application):
             self.notice_window.set_default_size(width, height)
             self.notice_window.set_opacity(1.0)
             self.notice_window.present()
-            move_x11_window("Nova Notice", target_x, target_y, width, height)
+            move_x11_window("MAHVA Notice", target_x, target_y, width, height)
         else:
             self.notice_window.set_default_size(48, 48)
             self.notice_window.set_opacity(0.08)
@@ -334,7 +334,7 @@ class NovaShell(Gtk.Application):
                 # Reposition every sixth frame rather than spawning wmctrl
                 # on every frame; the window manager performs the interpolation.
                 if state["step"] in (1, 7, 13, steps):
-                    move_x11_window("Nova Notice",
+                    move_x11_window("MAHVA Notice",
                                     max(4, (screen_w - w) // 2), y, w, h)
                 if state["step"] >= steps:
                     self._notice_animation = None
@@ -361,7 +361,7 @@ class NovaShell(Gtk.Application):
             self.notice_window.set_opacity(1.0 - t)
             if state["step"] in (4, 8):
                 width, height = screen_geometry()
-                move_x11_window("Nova Notice", max(4, (width - 48) // 2),
+                move_x11_window("MAHVA Notice", max(4, (width - 48) // 2),
                                 max(0, 58 - int(14 * t)), 48, 48)
             if state["step"] >= 8:
                 self.notice_window.set_visible(False)
@@ -397,7 +397,7 @@ class NovaShell(Gtk.Application):
         sidebar = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         sidebar.set_size_request(205, -1)
         sidebar.add_css_class("sidebar")
-        brand = Gtk.Label(label="✦  NOVA")
+        brand = Gtk.Label(label="✦  MAHVA")
         brand.add_css_class("title")
         brand.set_halign(Gtk.Align.CENTER)
         sidebar.append(brand)
@@ -431,7 +431,7 @@ class NovaShell(Gtk.Application):
         content.set_vexpand(True)
         heading = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         titlebox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-        title = Gtk.Label(label=tr('سلام، من Nova هستم'))
+        title = Gtk.Label(label=tr('سلام، من MAHVA هستم'))
         title.add_css_class("title")
         title.set_halign(Gtk.Align.START)
         titlebox.append(title)
@@ -513,7 +513,7 @@ class NovaShell(Gtk.Application):
         self.send_button.connect("clicked", lambda *_: self.send_from_entry())
         row.append(self.send_button)
         page.append(row)
-        self.add_message("assistant", tr('سلام! مدل محلی Nova آمادهٔ گفتگو است. برای شروع می\u200cتوانی بپرسی «وضعیت سیستم چطوره؟».'))
+        self.add_message("assistant", tr('سلام! مدل محلی MAHVA آمادهٔ گفتگو است. برای شروع می\u200cتوانی بپرسی «وضعیت سیستم چطوره؟».'))
         return page
 
     def make_system_page(self):
@@ -565,7 +565,7 @@ class NovaShell(Gtk.Application):
             card.append(code)
             card.append(text)
             page.append(card)
-        note = Gtk.Label(label=tr('Nova این دستورها را توضیح می\u200cدهد؛ در نسخهٔ آزمایشی متن تولیدشده به شِل آزاد ارسال نمی\u200cشود.'))
+        note = Gtk.Label(label=tr('MAHVA این دستورها را توضیح می\u200cدهد؛ در نسخهٔ آزمایشی متن تولیدشده به شِل آزاد ارسال نمی\u200cشود.'))
         note.set_wrap(True)
         note.set_xalign(0)
         note.add_css_class("chat-notice")
@@ -579,7 +579,7 @@ class NovaShell(Gtk.Application):
         title.add_css_class("title")
         title.set_halign(Gtk.Align.START)
         header.append(title)
-        subtitle = Gtk.Label(label=tr('کنترل شبکه، دستگاه\u200cها، صدا و ظاهر محیط Nova'))
+        subtitle = Gtk.Label(label=tr('کنترل شبکه، دستگاه\u200cها، صدا و ظاهر محیط MAHVA'))
         subtitle.add_css_class("subtitle")
         subtitle.set_halign(Gtk.Align.START)
         header.append(subtitle)
@@ -633,7 +633,7 @@ class NovaShell(Gtk.Application):
         spacer = Gtk.Box()
         spacer.set_vexpand(True)
         nav.append(spacer)
-        nav_footer = Gtk.Label(label=tr('Nova • تنظیمات محلی'))
+        nav_footer = Gtk.Label(label=tr('MAHVA • تنظیمات محلی'))
         nav_footer.add_css_class("settings-description")
         nav.append(nav_footer)
         layout.append(nav)
@@ -768,13 +768,13 @@ class NovaShell(Gtk.Application):
         ))
         prefs = load_settings()
         self.wallpaper_style_dropdown = Gtk.DropDown.new_from_strings([
-            tr("Nova Orbital"), tr("Pastel")
+            tr("MAHVA Orbital"), tr("Pastel")
         ])
         self.wallpaper_style_dropdown.set_selected(1 if prefs.get("wallpaper_style") == "pastel" else 0)
         self.wallpaper_style_dropdown.connect("notify::selected", self.on_wallpaper_style_changed)
         page.append(self.make_setting_card(
             "preferences-desktop-wallpaper-symbolic", tr("سبک پس‌زمینه"),
-            tr("بین پس‌زمینهٔ مداری Nova و ترکیب رنگ پاستلی انتخاب کن."),
+            tr("بین پس‌زمینهٔ مداری MAHVA و ترکیب رنگ پاستلی انتخاب کن."),
             self.wallpaper_style_dropdown
         ))
         motion = Gtk.Switch()
@@ -787,7 +787,7 @@ class NovaShell(Gtk.Application):
         ))
         page.append(self.make_action_card(
             "preferences-desktop-wallpaper-symbolic", tr('پس\u200cزمینهٔ دسکتاپ'),
-            tr('تصویر سه\u200cبعدی Nova برای حالت روشن و نسخهٔ تاریک آن برای حالت شب.'),
+            tr('تصویر سه\u200cبعدی MAHVA برای حالت روشن و نسخهٔ تاریک آن برای حالت شب.'),
             tr('انتخاب پس\u200cزمینه'), lambda: self.launch_tool(["xfdesktop-settings"])
         ))
         return page
@@ -813,7 +813,7 @@ class NovaShell(Gtk.Application):
         model_row.append(model_text)
         self.model_enabled_switch = Gtk.Switch()
         self.model_enabled_switch.set_valign(Gtk.Align.CENTER)
-        self.model_enabled_switch.set_active(bool(prefs.get("model_autostart", True)))
+        self.model_enabled_switch.set_active(bool(prefs.get("model_autostart", False)))
         self.model_enabled_switch.connect("notify::active", self.on_model_autostart_toggled)
         model_row.append(self.model_enabled_switch)
         page.append(self.make_setting_card(
@@ -929,7 +929,7 @@ class NovaShell(Gtk.Application):
         self.ui_language_dropdown.set_selected(1 if prefs.get("language") == "en" else 0)
         page.append(self.make_setting_card(
             "preferences-desktop-locale-symbolic", tr("زبان محیط"),
-            tr("زبان منوها و برنامه‌های Nova در ورود بعدی تغییر می‌کند."),
+            tr("زبان منوها و برنامه‌های MAHVA در ورود بعدی تغییر می‌کند."),
             self.ui_language_dropdown
         ))
         self.keyboard_dropdown = Gtk.DropDown.new_from_strings([
@@ -991,7 +991,7 @@ class NovaShell(Gtk.Application):
         self.set_settings_status(tr("تنظیمات صفحه‌کلید و ماوس ذخیره شد؛ زبان در ورود بعدی کامل اعمال می‌شود."))
 
     def make_about_settings(self):
-        page = self.settings_section(tr('دربارهٔ Nova'), tr('اطلاعات نسخه و ابزارهای نگهداری سیستم.'))
+        page = self.settings_section(tr('دربارهٔ MAHVA'), tr('اطلاعات نسخه و ابزارهای نگهداری سیستم.'))
         info = Gtk.Label(label=tr('MAHVA OS 0.6.0\nDebian 13 • XFCE • مدل محلی Qwen3.5 0.8B\nمحیط Live؛ نصب فقط با انتخاب صریح کاربر آغاز می‌شود.'))
         info.set_xalign(0)
         info.set_wrap(True)
@@ -1423,4 +1423,4 @@ class NovaShell(Gtk.Application):
 
 if __name__ == "__main__":
     initial_page = "settings" if "--settings" in sys.argv else None
-    NovaShell(initial_page=initial_page).run([])
+    MAHVAShell(initial_page=initial_page).run([])

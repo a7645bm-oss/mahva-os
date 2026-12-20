@@ -1,12 +1,15 @@
 [Unit]
-Description=Nova local assistant agent API
-After=local-fs.target live-config.service
+Description=MAHVA OS local assistant agent API
+After=local-fs.target systemd-sysusers.service live-config.service nova-api-key.service
 Wants=live-config.service
+Requires=nova-api-key.service
 
 [Service]
 Type=simple
-User=nova
-Group=nova
+StateDirectory=mahva
+StateDirectoryMode=0750
+User=mahva
+Group=mahva
 ExecStart=/usr/bin/python3 /usr/lib/nova/agent.py
 Restart=on-failure
 RestartSec=3

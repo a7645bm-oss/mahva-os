@@ -1,4 +1,4 @@
-"""Shared Nova day/night appearance controller."""
+"""Shared MAHVA OS day/night appearance controller."""
 from pathlib import Path
 import datetime
 import json

@@ -1,8 +1,8 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Nova First Run Setup
-Name[fa]=راه‌اندازی اولیهٔ نوا
+Name=MAHVA OS Setup
+Name[fa]=راه‌اندازی اولیهٔ MAHVA OS
 Comment=Change language, keyboard, mouse, model and appearance preferences
 Exec=/usr/bin/python3 /usr/lib/nova/first-run.py --reconfigure
 Icon=preferences-desktop-locale

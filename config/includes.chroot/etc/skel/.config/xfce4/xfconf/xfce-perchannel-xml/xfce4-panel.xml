@@ -46,7 +46,7 @@
   </property>
   <property name="plugins" type="empty">
     <property name="plugin-1" type="string" value="whiskermenu">
-      <property name="button-title" type="string" value="Nova" />
+      <property name="button-title" type="string" value="MAHVA" />
       <property name="show-button-title" type="bool" value="false" />
       <property name="show-menu-icons" type="bool" value="true" />
       <property name="show-tooltips" type="bool" value="true" />

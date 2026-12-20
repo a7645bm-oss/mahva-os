@@ -1,7 +1,7 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Nova Assistant
+Name=MAHVA OS Assistant
 Name[fa]=دستیار نوا
 Comment=Open the experimental local assistant
 Exec=/usr/bin/python3 /usr/lib/nova/shell.py

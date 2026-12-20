@@ -7,10 +7,10 @@ lb config noauto \
   --archive-areas "main contrib non-free-firmware" \
   --apt-recommends false \
   --apt-indices false \
-  --image-name mahva-os-0.6.0-amd64 \
-  --iso-application "MAHVA OS Preview 0.6.0" \
+  --image-name mahva-os-0.7.0-amd64 \
+  --iso-application "MAHVA OS 0.7.0" \
   --iso-publisher "MAHVA OS Project" \
-  --iso-volume "NOVA_LINUX_060" \
+  --iso-volume "MAHVA_OS_070" \
   --bootappend-live "boot=live components username=nova user-default-groups=sudo,audio,cdrom,dip,floppy,plugdev,netdev,video hostname=mahva-os console=tty0 console=ttyS0,115200" \
   --firmware-binary false \
   --firmware-chroot false \

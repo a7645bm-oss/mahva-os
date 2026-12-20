@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Nova Desktop Setup
+Name=MAHVA OS Desktop Setup
 Exec=/usr/lib/nova/desktop-setup.sh
 Terminal=false
 OnlyShowIn=XFCE;

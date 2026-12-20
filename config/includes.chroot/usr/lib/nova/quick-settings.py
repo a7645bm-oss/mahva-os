@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Nova Quick Settings: compact glass panel for network, audio, date and notifications."""
+"""MAHVA Quick Settings: compact glass panel for network, audio, date and notifications."""
 import datetime
 import subprocess
 import threading
@@ -91,7 +91,7 @@ class QuickSettings(Gtk.Application):
             self.provider.load_from_data(CSS + (DARK_CSS if is_dark(self.mode) else b""))
 
     def build_window(self):
-        self.window = Gtk.ApplicationWindow(application=self, title="Nova Quick Settings")
+        self.window = Gtk.ApplicationWindow(application=self, title="MAHVA Quick Settings")
         self.window.set_decorated(False)
         self.window.set_resizable(False)
         self.window.set_default_size(382, 620)
@@ -238,7 +238,7 @@ class QuickSettings(Gtk.Application):
         try:
             rows = subprocess.check_output(["wmctrl", "-l"], text=True, timeout=1).splitlines()
             for row in rows:
-                if "Nova Quick Settings" in row:
+                if "MAHVA Quick Settings" in row:
                     wid = row.split()[0]
                     x = max(6, width - 398)
                     y = max(8, height - 650)

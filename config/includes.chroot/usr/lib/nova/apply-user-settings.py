@@ -5,7 +5,7 @@ from user_settings import load_settings, apply_keyboard, apply_mouse, set_model_
 settings = load_settings()
 apply_keyboard(settings)
 apply_mouse(settings)
-set_model_runtime(bool(settings.get("model_autostart", True)))
+set_model_runtime(bool(settings.get("model_autostart", False)))
 
 try:
     from appearance import apply_mode

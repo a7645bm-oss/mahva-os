@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Nova local Persian agent: typed read-only tools, no shell execution."""
+"""MAHVA OS local Persian agent: typed read-only tools, no shell execution."""
 import json
 import os
 import platform
@@ -12,11 +12,12 @@ from i18n import tr
 
 LLM_URL = "http://127.0.0.1:8088/v1/chat/completions"
 HEALTH_URL = "http://127.0.0.1:8088/health"
-MODEL_NAME = "nova-qwen3.5-0.8b"
+MODEL_NAME = "mahva-qwen3.5-0.8b"
 HOST = "127.0.0.1"
 PORT = 8765
 MAX_BODY = 24 * 1024
 API_KEY_FILE = Path(os.environ.get("NOVA_LLM_API_KEY_FILE", "/etc/nova/llm-api-key"))
+PREFERENCES_FILE = Path("/var/lib/mahva/settings.json")
 
 try:
     API_KEY = API_KEY_FILE.read_text(encoding="utf-8").strip()
@@ -25,30 +26,60 @@ except OSError:
 
 def load_preferences():
     try:
-        value = json.loads((Path.home() / ".config/nova/settings.json").read_text(encoding="utf-8"))
+        value = json.loads(PREFERENCES_FILE.read_text(encoding="utf-8"))
         return value if isinstance(value, dict) else {}
     except (OSError, ValueError, TypeError):
         return {}
+
+
+def save_preferences(value):
+    if not isinstance(value, dict):
+        raise ValueError("preferences must be an object")
+    current = load_preferences()
+    validators = {
+        "language": lambda v: v in ("fa", "en"),
+        "keyboard_layout": lambda v: v in ("us", "ir", "us,ir"),
+        "mouse_left_handed": lambda v: isinstance(v, bool),
+        "mouse_speed": lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and -1 <= float(v) <= 1,
+        "model_autostart": lambda v: isinstance(v, bool),
+        "model_style": lambda v: v in ("concise", "balanced", "detailed"),
+        "model_language": lambda v: v in ("auto", "fa", "en"),
+        "appearance": lambda v: v in ("auto", "light", "dark"),
+        "wallpaper_style": lambda v: v in ("orbit", "pastel"),
+        "animations": lambda v: isinstance(v, bool),
+        "setup_complete": lambda v: isinstance(v, bool),
+    }
+    for key, validator in validators.items():
+        if key in value and validator(value[key]):
+            current[key] = value[key]
+    PREFERENCES_FILE.parent.mkdir(parents=True, exist_ok=True)
+    temporary = PREFERENCES_FILE.with_suffix(".tmp")
+    temporary.write_text(json.dumps(current, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.chmod(temporary, 0o640)
+    os.replace(temporary, PREFERENCES_FILE)
+    return current
 
 
 def system_prompt():
     prefs = load_preferences()
     reply_language = prefs.get("model_language", "auto")
     if reply_language == "en":
-        prompt = """You are Nova, a helpful Linux desktop assistant. Reply in English.
-Return only JSON matching the provided schema. Normal answers use type=message.
+        prompt = """You are MAHVA, a helpful Linux desktop assistant. Reply in English.
+Return only JSON matching the provided schema. For normal answers use type=message,
+tool="", and arguments={}. Use type=tool_call only when a read-only tool is needed.
 For live information use only get_system_info, get_memory_status, get_disk_status,
-or list_home. These tools are read-only. Never execute shell commands or modify
-system settings, files, permissions, packages, services, or partitions."""
+or list_home. Never execute shell commands or modify system settings, files,
+permissions, packages, services, or partitions."""
     elif reply_language == "fa":
-        prompt = """تو Nova، دستیار لینوکس هستی و به فارسی پاسخ می‌دهی. فقط JSON مطابق schema بده.
-پاسخ عادی: type=message؛ برای اطلاعات زنده فقط از ابزارهای خواندنی مجاز استفاده کن.
+        prompt = """تو MAHVA، دستیار لینوکس هستی و به فارسی پاسخ می‌دهی. فقط JSON مطابق schema بده.
+پاسخ عادی را با type=message، tool="" و arguments={} بده. فقط در صورت نیاز از type=tool_call و ابزارهای خواندنی مجاز استفاده کن.
 هرگز شِل اجرا نکن و تنظیمات، فایل‌ها، مجوزها، بسته‌ها، سرویس‌ها یا پارتیشن‌ها را تغییر نده."""
     else:
-        prompt = """You are Nova, a helpful Linux desktop assistant. Reply in the same language as the user's latest message.
-Return only JSON matching the provided schema. Use only the read-only tools
-get_system_info, get_memory_status, get_disk_status, and list_home.
-Never execute shell commands or modify system settings, files, permissions,
+        prompt = """You are MAHVA, a helpful Linux desktop assistant. Reply in the same language as the user's latest message.
+Return only JSON matching the provided schema. For normal answers use type=message,
+tool="", and arguments={}. Use type=tool_call only when needed, with a read-only
+tool from this allowlist: get_system_info, get_memory_status, get_disk_status,
+list_home. Never execute shell commands or modify files, settings, permissions,
 packages, services, or partitions."""
     style = prefs.get("model_style", "balanced")
     style_rules = {
@@ -72,7 +103,6 @@ RESPONSE_SCHEMA = {
         "arguments": {
             "type": "object",
             "properties": {"path": {"type": "string"}},
-            "required": ["path"],
             "additionalProperties": False
         }
     },
@@ -201,10 +231,10 @@ def model_answer(messages):
         },
         "temperature": 0.1,
         "top_p": 0.8,
-        "max_tokens": {"concise": 64, "balanced": 96, "detailed": 128}.get(load_preferences().get("model_style", "balanced"), 96),
+        "max_tokens": {"concise": 96, "balanced": 128, "detailed": 192}.get(load_preferences().get("model_style", "balanced"), 128),
         "stream": False
     }
-    result = request_json(LLM_URL, payload, timeout=150)
+    result = request_json(LLM_URL, payload, timeout=210)
     choices = result.get("choices", [])
     if not choices:
         raise ValueError("empty model response")
@@ -260,7 +290,7 @@ def json_reply(handler, status, payload):
     handler.wfile.write(raw)
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "NovaAgent/0.2"
+    server_version = "MAHVAAgent/0.7"
 
     def log_message(self, fmt, *args):
         return
@@ -278,15 +308,25 @@ class Handler(BaseHTTPRequestHandler):
         json_reply(self, 200, {"ok": True, "model_ready": ready, "model": MODEL_NAME})
 
     def do_POST(self):
-        if self.path != "/chat":
+        if self.path not in ("/chat", "/preferences"):
             json_reply(self, 404, {"ok": False, "error": "not found"})
             return
+        if self.path == "/preferences":
+            content_type = self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
+            origin = self.headers.get("Origin")
+            if content_type != "application/json" or origin not in (None, "null", "http://127.0.0.1", "http://localhost"):
+                json_reply(self, 403, {"ok": False, "error": "local application request required"})
+                return
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > MAX_BODY:
                 json_reply(self, 413, {"ok": False, "error": "request too large"})
                 return
             body = json.loads(self.rfile.read(length).decode("utf-8"))
+            if self.path == "/preferences":
+                save_preferences(body)
+                json_reply(self, 200, {"ok": True, "saved": True})
+                return
             answer = handle_chat(body.get("messages", []))
             json_reply(self, 200, {"ok": True, "text": answer})
         except (urllib.error.URLError, TimeoutError):

@@ -1,4 +1,4 @@
-"""Small runtime translation table for Nova's own GTK interface."""
+"""Small runtime translation table for MAHVA's own GTK interface."""
 import json
 import os
 from pathlib import Path
@@ -6,8 +6,8 @@ from pathlib import Path
 SETTINGS = Path.home() / ".config/nova/settings.json"
 
 ENGLISH = {
-    "برای نمایش Nova، نشانگر را به لبهٔ بالای صفحه ببر": "Move the pointer to the top edge to reveal Nova",
-    "باز کردن دستیار Nova": "Open Nova assistant",
+    "برای نمایش MAHVA، نشانگر را به لبهٔ بالای صفحه ببر": "Move the pointer to the top edge to reveal MAHVA",
+    "باز کردن دستیار MAHVA": "Open MAHVA assistant",
     "تنظیمات دستگاه": "Device settings",
     "وضعیت سیستم": "System status",
     "MAHVA OS • دستیار محلی": "MAHVA OS • Local assistant",
@@ -16,7 +16,7 @@ ENGLISH = {
     "گفتگو": "Chat",
     "راهنمای لینوکس": "Linux help",
     "محلی • خصوصی • آزمایشی": "Local • Private • Preview",
-    "سلام، من Nova هستم": "Hello, I'm Nova",
+    "سلام، من MAHVA هستم": "Hello, I'm MAHVA",
     "دستیار سبک لینوکس؛ اجرا و پردازش روی همین دستگاه": "A lightweight Linux assistant; everything runs on this device",
     "درخواستت را بنویس؛ می‌توانم راهنمایی کنم و اطلاعات خواندنی سیستم را بررسی کنم.": "Type a request. I can guide you and inspect read-only system information.",
     "مشخصات سیستم": "System information",
@@ -27,7 +27,7 @@ ENGLISH = {
     "فضای دیسک را بررسی کن.": "Check disk space.",
     "پیامت را بنویس… (Enter برای ارسال)": "Write a message… (Enter to send)",
     "ارسال": "Send",
-    "سلام! مدل محلی Nova آمادهٔ گفتگو است. برای شروع می‌توانی بپرسی «وضعیت سیستم چطوره؟».": "Hello! The local Nova model is ready. Ask about your system to get started.",
+    "سلام! مدل محلی MAHVA آمادهٔ گفتگو است. برای شروع می‌توانی بپرسی «وضعیت سیستم چطوره؟».": "Hello! The local MAHVA model is ready. Ask about your system to get started.",
     "وضعیت دستگاه": "Device status",
     "برای دریافت اطلاعات زنده، یکی از گزینه‌ها را انتخاب کن.": "Choose an option to retrieve live information.",
     "اطلاعات سیستم": "System information",
@@ -44,9 +44,9 @@ ENGLISH = {
     "نمایش وضعیت RAM و Swap": "Show RAM and swap status",
     "نمایش اطلاعات کرنل": "Show kernel information",
     "نمایش مدت روشن بودن سیستم و بار پردازنده": "Show uptime and CPU load",
-    "Nova این دستورها را توضیح می‌دهد؛ در نسخهٔ آزمایشی متن تولیدشده به شِل آزاد ارسال نمی‌شود.": "Nova explains these commands; generated text is never sent to an unrestricted shell in this preview.",
+    "MAHVA این دستورها را توضیح می‌دهد؛ در نسخهٔ آزمایشی متن تولیدشده به شِل آزاد ارسال نمی‌شود.": "MAHVA explains these commands; generated text is never sent to an unrestricted shell in this preview.",
     "تنظیمات": "Settings",
-    "کنترل شبکه، دستگاه‌ها، صدا و ظاهر محیط Nova": "Manage network, devices, sound and the Nova desktop.",
+    "کنترل شبکه، دستگاه‌ها، صدا و ظاهر محیط MAHVA": "Manage network, devices, sound and the MAHVA desktop.",
     "شبکه و اینترنت": "Network & Internet",
     "بلوتوث و دستگاه‌ها": "Bluetooth & devices",
     "بلوتوث": "Bluetooth",
@@ -60,7 +60,7 @@ ENGLISH = {
     "برق و باتری": "Power & battery",
     "ماوس و صفحه‌کلید": "Mouse & keyboard",
     "دربارهٔ سیستم": "About",
-    "Nova • تنظیمات محلی": "Nova • Local settings",
+    "MAHVA • تنظیمات محلی": "MAHVA • Local settings",
     "تغییرات فقط روی همین نشست زنده اعمال می‌شوند.": "Changes apply to this live session.",
     "مدیریت Wi-Fi، اتصال سیمی و شبکه‌های ذخیره‌شده.": "Manage Wi-Fi, wired connections and saved networks.",
     "روشن یا خاموش‌کردن آداپتور بی‌سیم": "Turn the wireless adapter on or off",
@@ -90,7 +90,7 @@ ENGLISH = {
     "حرکت‌های نرم": "Smooth animations",
     "حرکت‌های اعلان و بازشدن پنل را روشن کن؛ خاموش‌کردن آن مصرف منابع را کمتر می‌کند.": "Use animated notices and panel transitions. Turn them off to reduce motion and resource use.",
     "پس‌زمینهٔ دسکتاپ": "Desktop wallpaper",
-    "تصویر سه‌بعدی Nova برای حالت روشن و نسخهٔ تاریک آن برای حالت شب.": "Nova's light and dark orbital wallpapers.",
+    "تصویر سه‌بعدی MAHVA برای حالت روشن و نسخهٔ تاریک آن برای حالت شب.": "MAHVA's light and dark orbital wallpapers.",
     "انتخاب پس‌زمینه": "Choose wallpaper",
     "رزولوشن، چیدمان مانیتورها و مقیاس صفحه را تنظیم کن.": "Configure resolution, monitor layout and display scaling.",
     "تنظیمات نمایشگر": "Display settings",
@@ -110,7 +110,7 @@ ENGLISH = {
     "ماوس و تاچ‌پد": "Mouse & touchpad",
     "سرعت، شتاب، اسکرول و رفتار کلیک.": "Speed, acceleration, scrolling and click behavior.",
     "تنظیم ماوس": "Configure mouse",
-    "دربارهٔ Nova": "About Nova",
+    "دربارهٔ MAHVA": "About MAHVA",
     "اطلاعات نسخه و ابزارهای نگهداری سیستم.": "Version information and system maintenance tools.",
     "MAHVA OS 0.5.1\nDebian 13 • XFCE • مدل محلی Qwen3.5 0.8B\nمحیط Live آزمایشی؛ نصب روی دیسک در این نسخه فعال نیست.": "MAHVA OS 0.6.0\nDebian 13 • XFCE • Local Qwen3.5 0.8B model\nLive preview with a graphical installer.",
     "مدیریت منابع": "System monitor",
@@ -174,12 +174,12 @@ ENGLISH.update({
 ENGLISH.update({
     "English": "English",
     "زبان محیط": "Desktop language",
-    "زبان منوها و برنامه‌های Nova در ورود بعدی تغییر می‌کند.": "Nova menus and applications will use this language at the next sign-in.",
+    "زبان منوها و برنامه‌های MAHVA در ورود بعدی تغییر می‌کند.": "MAHVA menus and applications will use this language at the next sign-in.",
     "سبک پس‌زمینه": "Wallpaper style",
-    "بین پس‌زمینهٔ مداری Nova و ترکیب رنگ پاستلی انتخاب کن.": "Choose the Nova orbital wallpaper or the pastel color design.",
-    "Nova Orbital": "Nova Orbital",
+    "بین پس‌زمینهٔ مداری MAHVA و ترکیب رنگ پاستلی انتخاب کن.": "Choose the MAHVA orbital wallpaper or the pastel color design.",
+    "MAHVA Orbital": "MAHVA Orbital",
     "Pastel": "Pastel",
-    "مداری Nova": "Nova Orbital",
+    "مداری MAHVA": "MAHVA Orbital",
     "پاستلی": "Pastel",
     "پس‌زمینه به‌روزرسانی شد.": "Wallpaper updated.",
     "تنظیمات صفحه‌کلید و ماوس ذخیره شد؛ زبان در ورود بعدی کامل اعمال می‌شود.": "Keyboard and mouse settings saved; the language is fully applied at next sign-in.",

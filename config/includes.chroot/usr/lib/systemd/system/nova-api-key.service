@@ -1,0 +1,10 @@
+[Unit]
+Description=Generate a private MAHVA OS local model API key
+After=local-fs.target systemd-sysusers.service live-config.service
+Wants=live-config.service
+Before=nova-agent.service nova-llm.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/lib/nova/prepare-api-key.py
+RemainAfterExit=yes

@@ -1,6 +1,7 @@
 #!/usr/bin/python3
-"""Bilingual Nova first-run setup wizard."""
+"""Bilingual MAHVA OS first-run setup wizard."""
 import argparse
+import subprocess
 import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, Gdk, GLib
@@ -8,10 +9,10 @@ from gi.repository import Gtk, Gdk, GLib
 from user_settings import DEFAULTS, load_settings, save_settings, apply_keyboard, apply_mouse
 
 FA = {
-    "Welcome to Nova": "به نوا خوش آمدید",
+    "Welcome to MAHVA": "به MAHVA OS خوش آمدید",
     "Set up your desktop in a few simple steps.": "محیط دسکتاپ را در چند مرحلهٔ ساده تنظیم کنید.",
     "Language": "زبان",
-    "Choose the language for Nova and the desktop session.": "زبان نوا و نشست دسکتاپ را انتخاب کنید.",
+    "Choose the language for MAHVA and the desktop session.": "زبان MAHVA OS و نشست دسکتاپ را انتخاب کنید.",
     "Persian (فارسی)": "فارسی (Persian)",
     "English": "انگلیسی (English)",
     "Keyboard and mouse": "صفحه‌کلید و ماوس",
@@ -36,7 +37,7 @@ FA = {
     "Follow my message": "هماهنگ با زبان پیام",
     "Appearance": "ظاهر محیط",
     "Wallpaper style": "سبک پس‌زمینه",
-    "Nova Orbital": "مداری Nova",
+    "MAHVA Orbital": "مداری MAHVA",
     "Pastel": "پاستلی",
     "Choose a wallpaper style for your desktop.": "سبک پس‌زمینهٔ دسکتاپ را انتخاب کن.",
     "Choose a look that suits you. You can change it later in Settings.": "ظاهر دلخواهتان را انتخاب کنید. بعداً از تنظیمات هم قابل تغییر است.",
@@ -50,7 +51,7 @@ FA = {
     "Finish setup": "پایان تنظیمات",
     "Settings saved": "تنظیمات ذخیره شد",
     "Your preferences are saved. The language is fully applied at the next sign-in; keyboard, mouse and appearance settings are applied now.": "تنظیمات ذخیره شد. زبان کامل در ورود بعدی اعمال می‌شود؛ تنظیمات صفحه‌کلید، ماوس و ظاهر همین حالا اعمال شده‌اند.",
-    "Nova Setup": "راه‌اندازی نوا",
+    "MAHVA Setup": "راه‌اندازی نوا",
     "Step": "مرحله",
 }
 EN = {key: key for key in FA}
@@ -69,9 +70,9 @@ EN.update({
     "Automatic (day/night)": "Automatic (day/night)",
 })
 
-class NovaFirstRun(Gtk.Application):
+class MAHVAFirstRun(Gtk.Application):
     def __init__(self, reconfigure=False):
-        super().__init__(application_id="org.nova.linux.FirstRun")
+        super().__init__(application_id="org.mahva.os.Setup")
         self.reconfigure = reconfigure
         self.settings = load_settings()
         self.language = self.settings.get("language", "fa")
@@ -102,8 +103,8 @@ class NovaFirstRun(Gtk.Application):
             Gdk.Display.get_default(), self.provider,
             Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
         )
-        self.window = Gtk.ApplicationWindow(application=self, title="Nova Setup")
-        self.window.set_default_size(700, 560)
+        self.window = Gtk.ApplicationWindow(application=self, title="MAHVA Setup")
+        self.window.set_default_size(740, 590)
         self.window.set_resizable(False)
         self.window.connect("close-request", lambda *_: False)
         outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
@@ -117,7 +118,7 @@ class NovaFirstRun(Gtk.Application):
         self.window.set_child(outer)
 
         header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-        brand = Gtk.Label(label="NOVA")
+        brand = Gtk.Label(label="MAHVA")
         brand.add_css_class("wizard-title")
         header.append(brand)
         header_spacer = Gtk.Box()
@@ -194,7 +195,7 @@ class NovaFirstRun(Gtk.Application):
 
     def language_page(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
-        title = Gtk.Label(label=self.t("Choose the language for Nova and the desktop session."))
+        title = Gtk.Label(label=self.t("Choose the language for MAHVA and the desktop session."))
         title.add_css_class("wizard-sub")
         title.set_halign(Gtk.Align.START)
         box.append(title)
@@ -203,7 +204,7 @@ class NovaFirstRun(Gtk.Application):
         self.language_dropdown.set_selected(1 if self.language == "en" else 0)
         box.append(self.card(self.language_dropdown))
         self.language_dropdown.connect("notify::selected", self.on_language_changed)
-        note = Gtk.Label(label="You can change this later in Nova Settings.")
+        note = Gtk.Label(label="You can change this later in MAHVA OS Settings.")
         note.add_css_class("wizard-sub")
         note.set_halign(Gtk.Align.START)
         box.append(note)
@@ -268,7 +269,7 @@ class NovaFirstRun(Gtk.Application):
         model_box.append(model_text)
         self.model_switch = Gtk.Switch()
         self.model_switch.set_valign(Gtk.Align.CENTER)
-        self.model_switch.set_active(bool(self.settings.get("model_autostart", True)))
+        self.model_switch.set_active(bool(self.settings.get("model_autostart", False)))
         model_box.append(self.model_switch)
         box.append(self.card(model_box))
 
@@ -293,7 +294,7 @@ class NovaFirstRun(Gtk.Application):
         theme_index = {"auto": 0, "light": 1, "dark": 2}.get(self.settings.get("appearance"), 0)
         appearance, self.appearance_dropdown = self.labelled_dropdown("Appearance", themes, theme_index)
         box.append(self.card(appearance))
-        wallpaper_values = [self.t("Nova Orbital"), self.t("Pastel")]
+        wallpaper_values = [self.t("MAHVA Orbital"), self.t("Pastel")]
         wallpaper_index = 1 if self.settings.get("wallpaper_style") == "pastel" else 0
         wallpaper, self.wallpaper_dropdown = self.labelled_dropdown(
             "Wallpaper style", wallpaper_values, wallpaper_index
@@ -314,7 +315,7 @@ class NovaFirstRun(Gtk.Application):
         return box
 
     def update_header(self):
-        self.title.set_text(self.t("Welcome to Nova"))
+        self.title.set_text(self.t("Welcome to MAHVA"))
         self.subtitle.set_text(self.t("Set up your desktop in a few simple steps."))
         direction = Gtk.TextDirection.RTL if self.language == "fa" else Gtk.TextDirection.LTR
         self.window.set_direction(direction)
@@ -357,15 +358,24 @@ class NovaFirstRun(Gtk.Application):
     def finish(self):
         self.settings["setup_complete"] = True
         saved = save_settings(self.settings)
+        try:
+            subprocess.Popen(
+                ["pkexec", "/bin/systemctl",
+                 "start" if saved["model_autostart"] else "stop",
+                 "nova-llm.service"],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+            )
+        except OSError:
+            pass
         profile = __import__("pathlib").Path.home() / ".profile"
         lines = []
         if profile.exists():
             lines = profile.read_text(encoding="utf-8").splitlines()
         lines = [line for line in lines if not line.startswith(("export LANG=", "export LANGUAGE="))]
         if saved["language"] == "en":
-            lines += ["# Nova language preference", "export LANG=en_US.UTF-8", "export LANGUAGE=en_US:en"]
+            lines += ["# MAHVA language preference", "export LANG=en_US.UTF-8", "export LANGUAGE=en_US:en"]
         else:
-            lines += ["# Nova language preference", "export LANG=fa_IR.UTF-8", "export LANGUAGE=fa_IR:en"]
+            lines += ["# MAHVA language preference", "export LANG=fa_IR.UTF-8", "export LANGUAGE=fa_IR:en"]
         profile.write_text("\n".join(lines) + "\n", encoding="utf-8")
         xsession = __import__("pathlib").Path.home() / ".xsessionrc"
         exports = (
@@ -401,4 +411,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--reconfigure", action="store_true")
     args = parser.parse_args()
-    NovaFirstRun(reconfigure=args.reconfigure).run([])
+    MAHVAFirstRun(reconfigure=args.reconfigure).run([])

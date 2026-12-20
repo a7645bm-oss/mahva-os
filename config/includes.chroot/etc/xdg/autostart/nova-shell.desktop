@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Nova Assistant
+Name=MAHVA OS Assistant
 Name[fa]=دستیار نوا
 Comment=Local AI assistant launcher and animated notices
 Exec=/usr/bin/python3 /usr/lib/nova/shell.py

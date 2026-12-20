@@ -1,8 +1,8 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=مرکز کنترل Nova
-Name[en]=Nova Quick Settings
+Name=مرکز کنترل MAHVA OS
+Name[en]=MAHVA OS Quick Settings
 Comment=Wi-Fi, Bluetooth, sound, date and night mode
 Exec=/usr/bin/python3 /usr/lib/nova/quick-settings.py
 Icon=preferences-system

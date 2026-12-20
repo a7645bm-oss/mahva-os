@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import tempfile
+import urllib.request
 from pathlib import Path
 
 DEFAULTS = {
@@ -11,7 +12,7 @@ DEFAULTS = {
     "keyboard_layout": "us,ir",
     "mouse_left_handed": False,
     "mouse_speed": 0.0,
-    "model_autostart": True,
+    "model_autostart": False,
     "model_style": "balanced",
     "model_language": "auto",
     "appearance": "auto",
@@ -59,7 +60,7 @@ def set_model_runtime(enabled):
         if enabled:
             MODEL_DISABLED.unlink(missing_ok=True)
         else:
-            MODEL_DISABLED.write_text("disabled by Nova setup\n", encoding="utf-8")
+            MODEL_DISABLED.write_text("disabled by MAHVA OS setup\n", encoding="utf-8")
             MODEL_DISABLED.chmod(0o644)
         return True
     except OSError:
@@ -77,11 +78,28 @@ def apply_language_environment(settings=None):
         path = Path.home() / filename
         try:
             lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
-            lines = [line for line in lines if not line.startswith(("export LANG=", "export LANGUAGE=", "# Nova language preference"))]
-            lines.extend(["# Nova language preference", f"export LANG={lang}", f"export LANGUAGE={language_list}"])
+            lines = [line for line in lines if not line.startswith(("export LANG=", "export LANGUAGE=", "# Nova language preference", "# MAHVA language preference"))]
+            lines.extend(["# MAHVA language preference", f"export LANG={lang}", f"export LANGUAGE={language_list}"])
             path.write_text("\n".join(lines) + "\n", encoding="utf-8")
         except OSError:
             pass
+
+
+
+def sync_agent_preferences(settings):
+    # Send harmless language/model preferences to the loopback-only agent.
+    try:
+        payload = json.dumps(settings, ensure_ascii=False).encode("utf-8")
+        request = urllib.request.Request(
+            "http://127.0.0.1:8765/preferences",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=1.5):
+            return True
+    except (OSError, ValueError):
+        return False
 
 
 def save_settings(settings):
@@ -102,6 +120,7 @@ def save_settings(settings):
             pass
     set_model_runtime(bool(current["model_autostart"]))
     apply_language_environment(current)
+    sync_agent_preferences(current)
     return current
 
 

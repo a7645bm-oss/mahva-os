@@ -1,14 +1,15 @@
 [Unit]
-Description=Nova local language model (Qwen3.5 0.8B)
-After=local-fs.target live-config.service
+Description=MAHVA OS local language model (Qwen3.5 0.8B)
+After=local-fs.target systemd-sysusers.service live-config.service nova-api-key.service
 Wants=live-config.service
+Requires=nova-api-key.service
 
 [Service]
 Type=simple
-User=nova
-Group=nova
+User=mahva
+Group=mahva
 ExecCondition=/usr/lib/nova/model-enabled.py
-ExecStart=/usr/bin/llama-server --model /usr/share/nova/models/Qwen3.5-0.8B-Q4_0.gguf --alias nova-qwen3.5-0.8b --host 127.0.0.1 --port 8088 --api-key-file /etc/nova/llm-api-key --no-webui --ctx-size 1536 --threads 2 --threads-batch 1 --parallel 1 --n-predict 128
+ExecStart=/usr/bin/llama-server --model /usr/share/nova/models/Qwen3.5-0.8B-Q4_0.gguf --alias mahva-qwen3.5-0.8b --host 127.0.0.1 --port 8088 --api-key-file /etc/nova/llm-api-key --no-webui --ctx-size 1536 --threads 2 --threads-batch 1 --parallel 1 --n-predict 192
 Restart=on-failure
 RestartSec=4
 CPUQuota=80%

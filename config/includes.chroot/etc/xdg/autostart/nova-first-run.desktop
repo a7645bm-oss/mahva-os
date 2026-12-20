@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Nova First Run Setup
-Name[fa]=راه‌اندازی اولیهٔ نوا
+Name=MAHVA OS Setup
+Name[fa]=راه‌اندازی اولیهٔ MAHVA OS
 Comment=Choose language, keyboard, mouse, AI and appearance settings
-Exec=/usr/bin/python3 /usr/lib/nova/first-run.py
+Exec=/bin/sh -c "if [ -e /run/live/medium ] || [ -e /lib/live/mount/medium ]; then exit 0; fi; sleep 8; exec /usr/bin/python3 /usr/lib/nova/first-run.py"
 Terminal=false
 OnlyShowIn=XFCE;
 X-GNOME-Autostart-enabled=true

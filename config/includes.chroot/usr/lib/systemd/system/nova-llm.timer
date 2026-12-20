@@ -1,5 +1,5 @@
 [Unit]
-Description=Start Nova language model after the graphical desktop has started
+Description=Start MAHVA OS language model after the graphical desktop has started
 
 [Timer]
 OnActiveSec=180s
